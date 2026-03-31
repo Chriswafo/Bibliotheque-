@@ -2,7 +2,23 @@
 #include <vector>
 #include <string>
 using namespace std;
-
+class Auteur{
+ private:
+     string nom;
+     bool prime;
+ public:
+     Auteur(string n,bool p=false):
+         nom(n),prime(p){}
+     string getnom() const
+     {
+         return nom;
+     }
+     bool getprime() const
+     {
+         return prime;
+     }
+     Auteur (Auteur const& ) =delete;
+     Auteur& operator=(const Auteur&)=delete;
 int main()
 {
   Auteur a1("Victor Hugo"),
