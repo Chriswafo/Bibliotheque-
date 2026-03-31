@@ -84,6 +84,34 @@ class Exemplaire {
        oeuvre.affiche;
     }
 };
+class Bibliotheque {
+ private:
+    string nom;
+    vector <Exemplaire*> exemplaires;
+ public:
+     Bibliotheque(string n):
+         nom(n)
+         {
+             cout<<"la Bibliotheque "<<nom<<" est ouverte!"<<endl;
+         }
+     string getnom()const
+     {
+         return nom;
+     }
+     void stocker(const Oeuvre & o,int n=1)
+     {
+         for(int i=0;i<n;i++){
+            exemplaires.pushback(newExemplaire(o));//permet de creer un objet qui sera ici un pointeur
+         }
+     }
+     void lister_exemplaire(string l="")const {
+         int n=0;
+         for(int i=0;i<exemplaires.size();i++){
+            if(&exemplaires[i].getoeuvre().getlangue())
+                n++;
+         }
+     }
+};
 int main()
 {
   Auteur a1("Victor Hugo"),
