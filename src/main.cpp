@@ -53,6 +53,37 @@ class Oeuvre{
      Oeuvre(Oeuvre const &)=delete;
      Oeuvre& operator=(const Oeuvre&)=delete ;
 };
+class Exemplaire {
+ private:
+     Oeuvre & oeuvre;
+ public:
+     Exemplaire(const Oeuvre &o):
+         Oeuvre(o)
+         {
+             cout<<"Nouvel exemplaire de: ";
+             oeuvre.affiche();
+             cout<<endl;
+         }
+     Exemplaire (const Exemplaire & e):
+         oeuvre(e.oeuvre){
+            cout <<"Copie d'un nouvel exemplaire de:";
+            oeuvre.affiche();
+            cout<<endl;
+         }
+    ~Exemplaire (){
+       cout<<"un exemplaire de ";
+       oeuvre.affiche();
+       cout<<" a ete jete!"<<endl;
+    }
+    const Oeuvre & getoeuvre() const
+    {
+        return oeuvre;
+    }
+    void affiche(){
+       cout<<"Exemplaire de :";
+       oeuvre.affiche;
+    }
+};
 int main()
 {
   Auteur a1("Victor Hugo"),
