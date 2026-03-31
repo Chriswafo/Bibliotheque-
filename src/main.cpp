@@ -19,6 +19,40 @@ class Auteur{
      }
      Auteur (Auteur const& ) =delete;
      Auteur& operator=(const Auteur&)=delete;
+};
+class Oeuvre{
+ private:
+     string titre;
+     const Auteur &auteur;//permt de faire en sorte que la classe oeuvre ne puisse modifier l'auteur, et le "&"permet d'empecher la copie  ce sera le meme auteur qu'il s'agisse exactement de la meme chose
+     string langue;
+ public:
+     Oeuvre(string t,const Auteur &a,string l):
+         titre(t),auteur(a),langue(l){}
+     string gettitre()const
+     {
+         return titre;
+     }
+     const Auteur & getauteur() const
+     {
+         return auteur;
+     }
+     string getlangue()const
+     {
+         return langue;
+     }
+     void affiche()const
+     {
+         cout<<titre<<",de "<<auteur.getnom()<<",en "<<langue<<".";
+     }
+     ~Oeuvre()
+     {
+         cout<<"l'oeuvre ";
+         affiche();
+         cout<<" n'est plus disponnible."<<endl;
+     }
+     Oeuvre(Oeuvre const &)=delete;
+     Oeuvre& operator=(const Oeuvre&)=delete ;
+};
 int main()
 {
   Auteur a1("Victor Hugo"),
